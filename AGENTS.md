@@ -18,6 +18,9 @@ This repo follows `~/.agents/STANDARDS.md` (the loop, the gates, the never-list,
 - **Rollback**: a revert PR. A bad release is deleted from GitHub Releases and the previous one stays the latest.
 - **Required checks**: `ci` and `ship-review` (branch protection on `main`). `ship-review` is the commit status `/land`'s `merge-guard mark` sets. In `ci`, every code change, on a PR or on `main`, builds and tests on Linux, macOS and Windows (the repo is public, so standard runners cost nothing); a docs-only change (only `docs/` or `*.md`) builds nothing, and `ci` still reports. A draft PR runs no job (each skips, the gate `ci` too); `/land` marks the PR ready after its review, which starts its one run (`~/.agents/STANDARDS.md`, "Drafts run nothing"; public repo, so it saves runs, not money). Packages are built only by a `v*` tag in `release.yml`.
 
+- **UI paths:** `views/**`, `resources/*.png`, `utils/tooltips.py`
+- **Visual pages:** this is a desktop app, so open it by hand (`python main.py`): the main window with its Input and Results tabs, the run controls (start, pause, stop), and the tooltips on the input fields. No login.
+
 ## Hard rules
 
 - `srm/mc.txt` stays out of the repo: its origin is unknown.
